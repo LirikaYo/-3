@@ -1,30 +1,119 @@
+#include "Display.h"
 #include "Student.h"
 #include <iostream>
+#include <string>
 
-void searchFacult(student * arr, int size, std::string poiskFacult) {
-	std::cout << "Search results by faculty: " << poiskFacult << std::endl;
-	bool student = false;
-	for (int i = 0; i < size; i++) {
-		if (arr[i].getFacult() == poiskFacult) {
-			std::cout << i + 1 << ". " << arr[i].getName() << " " << arr[i].getFam() << " " << arr[i].getOtch() << " Group: " << arr[i].getGroup() << " Avg. grade: " << arr[i].getYcpef() << std::endl;
-			student = true;
-		}
+template <typename example>
+void vvod(example& x, std::string s) {
+	std::cout << s;
+	std::cin >> x;
+}
+
+
+void display::printObject(const Student& obj) {
+	std::cout << obj.getName() << " " << obj.getFam() << " " << obj.getOtch() << std::endl;
+	std::cout << "Facult: " << obj.getFacult() << " . " << "Special: " << obj.getSpecial() << ".  " << "Group: " << obj.getGroup() << std::endl;
+	std::cout << "Sr.ball: " << obj.getYcpef() << std::endl;
+}
+
+void display::printAll(Student* arr, int size) {
+	if (size == 0) {
+		std::cout << "no information..." << std::endl;
+		return;
 	}
-	if (!student) {
-		std::cout << "No such student found..." << std::endl;
+	else {
+		std::cout << "\n=== List student ===\n";
+		for (int i = 0; i < size; i++) {
+			display::printObject(arr[i]);
+		}
 	}
 }
 
-void searchYcpev(student* arr, int size, float poiskYcpef) {
-	std::cout << "Search results by academic performance: " << poiskYcpef << std::endl;
-	bool student = false;
-	for (int i = 0; i < size; i++) {
-		if (arr[i].getYcpef() >= poiskYcpef) {
-			std::cout << i + 1 << ". " << arr[i].getName() << " " << arr[i].getFam() << " " << arr[i].getOtch() << " Group: " << arr[i].getGroup() << " Avg. grade: " << arr[i].getYcpef() << std::endl;
-			student = true;
+void display::Menu() {
+	Student* students = nullptr;
+	int currentSize = 0;
+	int choice;
+
+	do {
+		std::cout << "1. Add student records" << std::endl;
+		std::cout << "2. Display information about all students" << std::endl;
+		std::cout << "3. Search students by faculty" << std::endl;
+		std::cout << "4. Search students by sr.ball" << std::endl;
+		std::cout << "0. Exit" << std::endl;
+		vvod(choice, "Your choice: ");
+
+		switch (choice) {
+		case 1: {
+			int addSize;
+			vvod(addSize, "Enter the number of students to add: ");
+
+			if (addSize <= 0) {
+				std::cout << "Must be greater than zero" << std::endl;
+				break;
+			}
+
+			int startIndex = currentSize;
+
+			if (students == nullptr) {
+				students = Student::createArray(addSize);
+				currentSize = addSize;
+			}
+			else {
+				students = Student::resizeArray(students, currentSize, addSize);
+				currentSize += addSize;
+			}
+
+			for (int i = startIndex; i < currentSize; i++) {
+				std::cout << "\nEntering data for a student " << i + 1 << std::endl;
+				std::string tName, tFam, tOtch, tGroup, tFacult, tSpecial; float tBall;
+				vvod(tName, "Enter name: ");
+				vvod(tFam, "Enter fam: ");
+				vvod(tOtch, "Enter otch: ");
+				vvod(tFacult, "Enter facult: ");
+				vvod(tSpecial, "Enter special: ");
+				vvod(tGroup, "Enter group: ");
+				vvod(tBall, "Enter sr.ball: ");
+				students[i] = Student(tName, tFam, tOtch, tGroup, tFacult, tSpecial, tBall);
+			}
+			std::cout << "\nRecords added successfully " << addSize << "\n";
+			break;
 		}
-	}
-	if (!student) {
-		std::cout << "No such student found..." << std::endl;
+		case 2: {
+			printAll(students, currentSize);
+			break;
+		}
+		case 3: {
+			std::string targetFaculty;
+			vvod(targetFaculty, "Entet facult: ");
+			std::cout << "By facultet: " << targetFaculty << std::endl;
+			bool found = Student::searchFacult(students, currentSize, targetFaculty);
+			if (!found) {
+				std::cout << "There is no such student" << std::endl;
+			}
+			break;
+		}
+		case 4: {
+			float targetGrade;
+			vvod(targetGrade, "Enter min ball: ");
+			std::cout << "By sr.ball: " << targetGrade << std::endl;
+			bool found = Student::searchYcpev(students, currentSize, targetGrade);
+			if (!found) {
+				std::cout << "There is no such student" << std::endl;
+			}
+			break;
+		}
+		case 0: {
+			std::cout << "Exit the program..." << std::endl;
+			break;
+		}
+		default: {
+			std::cout << "Invalid choice." << std::endl;
+			break;
+		}
+		}
+	} while (choice != 0);
+
+	if (students != nullptr) {
+		Student::deleteArray(students);
 	}
 }
