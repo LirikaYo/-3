@@ -9,7 +9,7 @@ private:
 	float sr_ball = 0;
 public:
 	Student();
-	Student(std::string name, std::string fam, std::string otch, std::string group, std::string facult, std::string special, float ycpef);
+	Student(std::string Name, std::string Fam, std::string Otch, std::string Group, std::string Facult, std::string Special, float Ycpef);
 	void setName(std::string name);
 	void setFam(std::string fam);
 	void setOtch(std::string otch);
@@ -26,7 +26,7 @@ public:
 	float getYcpef() const;
 	static Student* createArray(int size);
 	static void deleteArray(Student*& x);
-	static Student* resizeArray(Student* oldArray, int oldSize, int addSize);
+	static Student* resizeArray(Student*& oldArray, int oldSize, int addSize);
 	static bool searchFacult(Student* arr, int size, std::string poiskFacult);
 	static bool searchYcpev(Student* arr, int size, float poiskYcpef);
 };
