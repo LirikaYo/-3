@@ -1,39 +1,34 @@
-# ifndef STUDENT_H
-#define  STUDENT_H
-#include <iostream>
+#ifndef STUDENT_H
+#define STUDENT_H
 #include <string>
-#include <locale>
+#include <iostream>
 
-template<typename example>
-void vvod(example& x, std::string s) {
-	std::cout << s;
-	std::cin >> x;
-}
-template<typename example>
-void vivod(example& x, std::string s) {
-	std::cout << s << x << std::endl;
-}
-
-class student {
+class Student {
 private:
 	std::string name = "", fam = "", otch = "", group = "", facult = "", special = "";
 	float sr_ball = 0;
 public:
-	student();
-	void setName();
-	void setFam();
-	void setOtch();
-	void setGroup();
-	void setFacult();
-	void setSpecial();
-	void setYcpef();
-	std::string getName();
-	std::string getFam();
-	std::string getOtch();
-	std::string getGroup();
-	std::string getFacult();
-	std::string getSpecial();
-	float getYcpef();
+	Student();
+	Student(std::string name, std::string fam, std::string otch, std::string group, std::string facult, std::string special, float ycpef);
+	void setName(std::string name);
+	void setFam(std::string fam);
+	void setOtch(std::string otch);
+	void setGroup(std::string group);
+	void setFacult(std::string facult);
+	void setSpecial(std::string special);
+	void setYcpef(float ycpef);
+	std::string getName() const;
+	std::string getFam() const;
+	std::string getOtch() const;
+	std::string getGroup() const;
+	std::string getFacult() const;
+	std::string getSpecial() const;
+	float getYcpef() const;
+	static Student* createArray(int size);
+	static void deleteArray(Student*& x);
+	static Student* resizeArray(Student* oldArray, int oldSize, int addSize);
+	static bool searchFacult(Student* arr, int size, std::string poiskFacult);
+	static bool searchYcpev(Student* arr, int size, float poiskYcpef);
 };
 
 #endif
