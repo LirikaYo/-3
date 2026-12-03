@@ -13,14 +13,8 @@ Student::Student() {
     sr_ball = 0;
 }
 
-Student::Student(std::string Name, std::string Fam, std::string Otch, std::string Group, std::string Facult, std::string Special, float Ycpef) {
-    name = Name;
-    fam = Fam;
-    otch = Otch;
-    group = Group;
-    facult = Facult;
-    special = Special;
-    sr_ball = Ycpef;
+Student::Student(std::string Name, std::string Fam, std::string Otch, std::string Group, std::string Facult, std::string Special, float Ycpef) : name(Name), fam(Fam), otch(Otch), group(Group), facult(Facult), special(Special), sr_ball(Ycpef) {
+
 }
 
 void Student::setName(std::string Name) {
@@ -89,7 +83,7 @@ void Student::deleteArray(Student*& x) {
     x = nullptr;
 }
 
-Student* Student::resizeArray(Student* oldArray, int oldSize, int newSize) {
+Student* Student::resizeArray(Student*& oldArray, int oldSize, int newSize) {
     Student* newArray = createArray(oldSize + newSize);
 
     for (int i = 0; i < oldSize; i++) {
