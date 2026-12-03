@@ -1,22 +1,13 @@
-#include "Student.h"
+#ifndef DISPLAY_H
+#define DISPLAY_H
+class Student;
+class display {
+public:
+	display() = delete;
+	static void printObject(const Student& obj);
+	static void printAll(Student* arr, int size);
+	static void Menu();
+};
 
-student* createArray(int size) {
-	student* x = new student[size];
-	return x;
-}
 
-void deleteArray(student*& x) {
-	delete[] x;
-	x = nullptr;
-}
-
-student* resizeArray(student* oldArray, int oldSize, int newSize) {
-	student* newArray = createArray(oldSize + newSize);
-
-	for (int i = 0; i < oldSize; i++) {
-		newArray[i] = oldArray[i];
-	}
-	deleteArray(oldArray);
-
-	return newArray;
-}
+#endif
