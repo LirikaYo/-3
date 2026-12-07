@@ -115,3 +115,44 @@ bool Student::searchYcpev(Student* arr, int size, float poiskYcpef) {
     }
     return student;
 }
+
+Student::Student(const Student& obj) :
+    name(obj.name), fam(obj.fam), otch(obj.otch), group(obj.group), facult(obj.facult), special(obj.special), sr_ball(obj.sr_ball) { }
+
+Student& Student::operator=(const Student& obj) {
+    if (this == &obj) {
+        return *this;
+    }
+    name = obj.name;
+    fam = obj.fam;
+    otch = obj.otch;
+    group = obj.group;
+    facult = obj.facult;
+    special = obj.special;
+    sr_ball = obj.sr_ball;
+    return *this;
+}
+
+Student::Student(Student&& obj) : 
+    name(obj.name), fam(obj.fam), otch(obj.otch), group(obj.group), facult(obj.facult), special(obj.special), sr_ball(obj.sr_ball) { 
+    obj.sr_ball = 0;
+}
+
+Student& Student::operator=(Student&& obj) {
+    if (this == &obj) {
+        return *this;
+    }
+    name = obj.name;
+    fam = obj.fam;
+    otch = obj.otch;
+    group = obj.group;
+    facult = obj.facult;
+    special = obj.special;
+    sr_ball = obj.sr_ball;
+    obj.sr_ball = 0;
+    return *this;
+}
+
+Student::~Student() {
+
+}
