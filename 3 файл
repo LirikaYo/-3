@@ -1,11 +1,12 @@
 #ifndef DISPLAY_H
 #define DISPLAY_H
 class Student;
+class AllStudents;
 class display {
 public:
 	display() = delete;
 	static void printObject(const Student& obj);
-	static void printAll(Student* arr, int size);
+	static void printAll(const AllStudents& group);
 	static void Menu();
 };
 
