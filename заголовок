@@ -27,6 +27,11 @@ public:
 	static Student* createArray(int size);
 	static void deleteArray(Student*& x);
 	static Student* resizeArray(Student*& oldArray, int oldSize, int addSize);
+	Student(const Student& other);
+	Student& operator=(const Student& obj);
+	Student(Student&& obj);
+	Student& operator=(Student&& obj);
+	~Student();
 	static bool searchFacult(Student* arr, int size, std::string poiskFacult);
 	static bool searchYcpev(Student* arr, int size, float poiskYcpef);
 };
