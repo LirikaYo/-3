@@ -16,22 +16,21 @@ void display::printObject(const Student& obj) {
 	std::cout << "Sr.ball: " << obj.getYcpef() << std::endl;
 }
 
-void display::printAll(Student* arr, int size) {
-	if (size == 0) {
+void display::printAll(const AllStudents& group) {
+	if (group.getSize() == 0) {
 		std::cout << "no information..." << std::endl;
 		return;
 	}
 	else {
 		std::cout << "\n=== List student ===\n";
-		for (int i = 0; i < size; i++) {
-			display::printObject(arr[i]);
+		for (int i = 0; i < group.getSize(); i++) {
+			display::printObject(group.getStudent(i));
 		}
 	}
 }
 
 void display::Menu() {
-	Student* students = nullptr;
-	int currentSize = 0;
+	AllStudents group;
 	int choice;
 
 	do {
@@ -52,18 +51,16 @@ void display::Menu() {
 				break;
 			}
 
-			int startIndex = currentSize;
+			int startIndex = group.getSize();
 
-			if (students == nullptr) {
-				students = Student::createArray(addSize);
-				currentSize = addSize;
+			if (group.getSize() == 0) {
+				group.createArray(addSize);
 			}
 			else {
-				students = Student::resizeArray(students, currentSize, addSize);
-				currentSize += addSize;
+				group.resizeArray(addSize);
 			}
 
-			for (int i = startIndex; i < currentSize; i++) {
+			for (int i = startIndex; i < group.getSize(); i++) {
 				std::cout << "\nEntering data for a student " << i + 1 << std::endl;
 				std::string tName, tFam, tOtch, tGroup, tFacult, tSpecial; float tBall;
 				vvod(tName, "Enter name: ");
@@ -73,20 +70,20 @@ void display::Menu() {
 				vvod(tSpecial, "Enter special: ");
 				vvod(tGroup, "Enter group: ");
 				vvod(tBall, "Enter sr.ball: ");
-				students[i] = Student(tName, tFam, tOtch, tGroup, tFacult, tSpecial, tBall);
+				group.getStudent(i) = Student(tName, tFam, tOtch, tGroup, tFacult, tSpecial, tBall);
 			}
 			std::cout << "\nRecords added successfully " << addSize << "\n";
 			break;
 		}
 		case 2: {
-			printAll(students, currentSize);
+			printAll(group);
 			break;
 		}
 		case 3: {
 			std::string targetFaculty;
 			vvod(targetFaculty, "Entet facult: ");
 			std::cout << "By facultet: " << targetFaculty << std::endl;
-			bool found = Student::searchFacult(students, currentSize, targetFaculty);
+			bool found = group.searchFacult(targetFaculty);
 			if (!found) {
 				std::cout << "There is no such student" << std::endl;
 			}
@@ -96,7 +93,7 @@ void display::Menu() {
 			float targetGrade;
 			vvod(targetGrade, "Enter min ball: ");
 			std::cout << "By sr.ball: " << targetGrade << std::endl;
-			bool found = Student::searchYcpev(students, currentSize, targetGrade);
+			bool found = group.searchYcpev(targetGrade);
 			if (!found) {
 				std::cout << "There is no such student" << std::endl;
 			}
@@ -112,8 +109,4 @@ void display::Menu() {
 		}
 		}
 	} while (choice != 0);
-
-	if (students != nullptr) {
-		Student::deleteArray(students);
-	}
 }
