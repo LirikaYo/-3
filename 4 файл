@@ -29,8 +29,7 @@ void display::printAll(const AllStudents& group) {
 	}
 }
 
-void display::Menu() {
-	AllStudents group;
+void display::Menu(AllStudents& group) {
 	int choice;
 
 	do {
