@@ -7,7 +7,7 @@ public:
 	display() = delete;
 	static void printObject(const Student& obj);
 	static void printAll(const AllStudents& group);
-	static void Menu();
+	static void Menu(AllStudents& group);
 };
 
 
